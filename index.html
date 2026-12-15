@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>T2B FOUNDATION</title>
+  <link rel="icon" href="<a href="https://i.ibb.co.com/pBrPFjf2/file-0000000026508211a530fedf4a0f7ea8.png" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #eee;
+      overflow: hidden; /* Mencegah scroll ganda */
+    }
+
+    .iframe-container {
+      width: 100%;
+      height: 100dvh; /* Menggunakan dvh agar pas di mobile browser */
+      overflow: hidden;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="iframe-container">
+    <!-- Hapus atribut src dari sini, akan diisi otomatis oleh JavaScript -->
+    <iframe
+      id="app"
+      scrolling="yes"
+      allowfullscreen="true"
+      webkitallowfullscreen="true"
+      mozallowfullscreen="true"
+      allow="fullscreen; camera; microphone; display-capture; geolocation;">
+    </iframe>
+  </div>
+
+  <script>
+    // 1. Tentukan URL dasar Google Script Anda
+    const baseUrl = "https://script.google.com/macros/s/AKfycbx04UT0KJSyRmsk3tLcMfyO4d-HoU-npjlZJ7y3TOni5bLIwAOo56mJX8uaeLNxSc_P/exec";
+    
+    // 2. Ambil parameter dari URL web GitHub saat ini (contoh: "?to=WR001")
+    const queryString = window.location.search;
+    
+    // 3. Gabungkan URL dasar dengan parameter tersebut
+    const finalUrl = baseUrl + queryString;
+    
+    // 4. Masukkan URL final ke dalam iframe
+    document.getElementById("app").src = finalUrl;
+  </script>
+</body>
+</html>
